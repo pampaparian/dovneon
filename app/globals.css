@@ -634,3 +634,181 @@ p {
     transition: none;
   }
 }
+
+/* Entrance and invitations */
+body:has(.gate) .nav,
+body:has(.gate) .footer {
+  display: none;
+}
+
+.gate {
+  min-height: calc(100svh - var(--head) - 2rem);
+  display: grid;
+  align-content: center;
+  padding: var(--pad);
+}
+
+.gate-text {
+  max-width: 34rem;
+}
+
+.gate-title {
+  font-family: var(--font-serif), serif;
+  font-weight: 300;
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1.08;
+  margin: 1rem 0 3rem;
+}
+
+.gate-form,
+.invite {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 34rem;
+}
+
+.invite {
+  max-width: 46rem;
+  margin-top: 3rem;
+}
+
+.field {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 0.6rem 0;
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+textarea.field {
+  border: 1px solid var(--rule);
+  padding: 0.8rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
+.field-code {
+  font-family: var(--font-serif), serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.button {
+  justify-self: start;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.95rem 2.2rem;
+  cursor: pointer;
+}
+
+.button-quiet {
+  color: var(--ink);
+  background: transparent;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.gate-note,
+.invite-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: var(--measure);
+}
+
+.invite-error {
+  color: #8a2a1c;
+  font-size: 0.9rem;
+}
+
+.invite-title {
+  font-family: var(--font-serif), serif;
+  font-weight: 300;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0;
+}
+
+.invite-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.invite-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.invite-preview {
+  width: 100%;
+  height: 70vh;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.invite-table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.invite-table th,
+.invite-table td {
+  text-align: left;
+  padding: 0.7rem 1rem 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.invite-table th {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.invite-table .code {
+  font-family: var(--font-serif), serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+.invite-foot {
+  display: flex;
+  gap: 2rem;
+  align-items: baseline;
+  margin-top: 4rem;
+  font-size: 0.85rem;
+}
+
+.link-button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

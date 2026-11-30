@@ -2,7 +2,8 @@ import { site } from "@/content/site";
 import { works, type Collection, type Render, type Work } from "@/content/works";
 
 export function visibleWorks(): Work[] {
-  return site.launched ? works.filter((w) => !w.draft) : works;
+  const shown = works.filter((w) => !w.withheld);
+  return site.launched ? shown.filter((w) => !w.draft) : shown;
 }
 
 // Works with at least one render get a page and an image.

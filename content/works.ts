@@ -30,6 +30,8 @@ export type Work = {
   credits: Credit[];
   // Drafts are visible only until site.launched is true.
   draft: boolean;
+  // Kept out of the site entirely until David approves it.
+  withheld?: string;
 };
 
 export const collections: Record<Collection, { title: string; text: string }> = {
@@ -70,7 +72,10 @@ const newWork = (slug: string, title: string, render: Render): Work => ({
 });
 
 export const works: Work[] = [
-  newWork("sima", "Sima", fresh("sima.jpg", 1000, 1500, "An empty indoor swimming pool with dark blue water below an ochre wall.")),
+  {
+    ...newWork("sima", "Sima", fresh("sima.jpg", 1000, 1500, "An empty indoor swimming pool with dark blue water below an ochre wall.")),
+    withheld: "Simhallen is not finished",
+  },
   newWork(
     "fermi-skarpes",
     "Fermi Skarpes",
@@ -195,40 +200,6 @@ export const works: Work[] = [
       "Managed the end-to-end retail operations for paperback book sales aboard SAS domestic, international and charter flights to and from Arlanda, including book supply, logistics, supplier management and assortment. Ensured cabin retail and cargo processes met aviation security requirements and tight flight schedules.",
     renders: [],
     credits: [{ role: "Company", name: "Bokstäder AB" }],
-    draft: true,
-  },
-  {
-    slug: "neoclassical-temple",
-    title: "Neoclassical Temple Study",
-    year: "2024",
-    roles: ["Concept", "3D / CGI", "Light and Spatial Study"],
-    collection: "spatial",
-    summary:
-      "A monumental neoclassical temple elevation studying entasis, massing, classical entablature and transillumination.",
-    renders: [],
-    credits: [],
-    draft: true,
-  },
-  {
-    slug: "doric-portico",
-    title: "Doric Portico and Spatial Sequence",
-    year: "2024",
-    roles: ["Concept", "3D / CGI", "Spatial Visualisation"],
-    collection: "spatial",
-    summary: "Doric colonnades examining rhythm, deep perspective and the falloff of morning light.",
-    renders: [],
-    credits: [],
-    draft: true,
-  },
-  {
-    slug: "neoclassical-museum",
-    title: "Neoclassical Museum Rotunda",
-    year: "2024",
-    roles: ["Concept", "Spatial Visualisation", "3D / CGI"],
-    collection: "spatial",
-    summary: "A neoclassical museum volume articulated through rotunda segmentation, recessed porticos and classical proportion.",
-    renders: [],
-    credits: [],
     draft: true,
   },
 ];
