@@ -19,6 +19,8 @@ const banned = [
   /\bside projects?\b/i,
   /\b(my|day) rates?\b/i,
   /\bhobby\b/i,
+  // David's positioning never uses "editorial".
+  /\beditorial\w*/i,
 ];
 
 const roots = ["content", "app", "components"];

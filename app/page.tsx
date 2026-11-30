@@ -18,7 +18,7 @@ const plate = (w: Work): Plate => ({
 export default function Home() {
   const fresh = worksIn("new");
   const hero = findWork(site.hero) ?? fresh[0];
-  const editorial = worksIn("editorial");
+  const culture = worksIn("culture");
   const listed = commissions();
   return (
     <>
@@ -37,10 +37,10 @@ export default function Home() {
         </Section>
       ) : null}
 
-      {editorial.map((w) => (
+      {culture.map((w) => (
         <Section
           key={w.slug}
-          label={collections.editorial.title}
+          label={collections.culture.title}
           title={w.title}
           text={[w.year, w.roles.join(", ")].filter(Boolean).join(" · ")}
         >

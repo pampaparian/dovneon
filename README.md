@@ -16,7 +16,7 @@ npm run build      # runs the copy check first
 
 - `content/site.ts`: positioning statement, intro, disciplines, contact. `launched: false` shows draft works and blocks search engines.
 - `content/works.ts`: one entry per work. Leave a field empty rather than guessing; empty fields are not shown.
-- Collections, in page order: `new` (large-format plates, full-screen viewer), `editorial`, `commissions` (listed as text until renders arrive), `spatial`. A work without renders gets no page and no empty frame.
+- Collections, in page order: `new` (large-format plates, full-screen viewer), `culture`, `commissions` (listed as text until renders arrive), `spatial`. A work without renders gets no page and no empty frame.
 - `site.hero` in `content/site.ts` picks the work shown full screen at the top of the home page.
 - `scripts/check-copy.mjs`: fails the build on freelance or entry-level framing (freelance, junior, for hire, open to work and similar).
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Work" };
 const count = (n: number) => `${n} ${n === 1 ? "work" : "works"}`;
 
 export default function WorkIndex() {
-  const order: Collection[] = ["new", "editorial", "spatial"];
+  const order: Collection[] = ["new", "culture", "spatial"];
   const listed = commissions();
   return (
     <>

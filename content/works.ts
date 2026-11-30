@@ -3,7 +3,7 @@
 // A work without renders gets no page and no image; commissions without renders
 // are listed as text only.
 
-export type Collection = "new" | "editorial" | "commissions" | "spatial";
+export type Collection = "new" | "culture" | "commissions" | "spatial";
 
 export type Render = {
   src: string;
@@ -37,9 +37,9 @@ export const collections: Record<Collection, { title: string; text: string }> = 
     title: "New work",
     text: "Recent spatial works, autumn 2026. Neoclassical light, proportion and material, held at the scale of a single image.",
   },
-  editorial: {
-    title: "Editorial and culture",
-    text: "Spatial images for cultural and editorial publishing.",
+  culture: {
+    title: "Cultural strategy",
+    text: "Cultural strategy and visual direction for publishers and cultural institutions.",
   },
   commissions: {
     title: "Commissions",
@@ -113,8 +113,8 @@ export const works: Work[] = [
     title: "Die Zeit",
     client: "Die Zeit",
     year: "2020–2023",
-    roles: ["Creative Direction", "3D / CGI"],
-    collection: "editorial",
+    roles: ["Cultural Strategy", "Visual Direction", "3D / CGI"],
+    collection: "culture",
     summary:
       "Poetic spatial visualisations and cultural commentary, translating philosophical narrative into precise sculptural form.",
     renders: [
@@ -156,7 +156,7 @@ export const works: Work[] = [
     summary:
       "Atmospheric campaign environments and spatial narratives exploring materiality, light and high-fashion surrealism.",
     renders: [],
-    credits: [{ role: "Studio", name: "Idaspe" }],
+    credits: [{ role: "Studio", name: "Idaspe AB" }],
     draft: true,
   },
   {
@@ -169,27 +169,32 @@ export const works: Work[] = [
     summary:
       "Monumental surreal landscapes translating institutional heritage into print and digital campaign surfaces.",
     renders: [],
-    credits: [{ role: "Studio", name: "Idaspe" }],
+    credits: [{ role: "Studio", name: "Idaspe AB" }],
     draft: true,
   },
   {
     slug: "meta",
     title: "Meta",
     client: "Meta",
-    roles: ["Creative Direction"],
+    year: "2018–2023",
+    roles: ["Senior Project Manager", "Creative Direction"],
     collection: "commissions",
+    summary: "Led creative and technical production teams of up to 15, with creative direction and visual design delivery.",
     renders: [],
-    credits: [{ role: "Studio", name: "Idaspe" }],
+    credits: [{ role: "Studio", name: "Idaspe AB" }],
     draft: true,
   },
   {
     slug: "sas",
     title: "Bokhandeln i Himlen",
     client: "SAS",
-    roles: [],
+    year: "2005–2010",
+    roles: ["Operational responsibility"],
     collection: "commissions",
+    summary:
+      "The full operational flow of book sales on every SAS domestic, international and charter flight to and from Arlanda: logistics, range, supplier management, and aviation safety and timing requirements.",
     renders: [],
-    credits: [],
+    credits: [{ role: "Company", name: "Bokstäder AB" }],
     draft: true,
   },
   {
