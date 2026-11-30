@@ -189,10 +189,10 @@ export const works: Work[] = [
     title: "Bokhandeln i Himlen",
     client: "SAS",
     year: "2005–2010",
-    roles: ["Operational responsibility"],
+    roles: ["Retail Operations"],
     collection: "commissions",
     summary:
-      "The full operational flow of book sales on every SAS domestic, international and charter flight to and from Arlanda: logistics, range, supplier management, and aviation safety and timing requirements.",
+      "Managed the end-to-end retail operations for paperback book sales aboard SAS domestic, international and charter flights to and from Arlanda, including book supply, logistics, supplier management and assortment. Ensured cabin retail and cargo processes met aviation security requirements and tight flight schedules.",
     renders: [],
     credits: [{ role: "Company", name: "Bokstäder AB" }],
     draft: true,
