@@ -8,6 +8,7 @@
   --gap: clamp(1.5rem, 3vw, 3rem);
   --space: clamp(5rem, 12vw, 11rem);
   --measure: 38rem;
+  --head: 5rem;
 }
 
 *,
@@ -261,7 +262,17 @@ p {
 
 /* Work page */
 .work {
-  padding: 0 var(--pad) var(--space);
+  padding: 0 0 var(--space);
+}
+
+.work-gallery {
+  padding: 0 var(--pad);
+}
+
+.fullscreen .work-body {
+  grid-template-columns: 1fr;
+  padding: 0;
+  gap: 1.5rem;
 }
 
 .work-head {
@@ -312,7 +323,7 @@ p {
   display: grid;
   gap: 1rem;
   border-top: 1px solid var(--rule);
-  margin-top: var(--space);
+  margin: var(--space) var(--pad) 0;
   padding-top: 1.5rem;
 }
 
@@ -321,6 +332,204 @@ p {
   font-weight: 300;
   font-size: clamp(2rem, 4.5vw, 4rem);
   line-height: 1.05;
+}
+
+/* Full-screen opening view */
+.fullscreen {
+  min-height: calc(100svh - var(--head));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: var(--gap);
+  align-items: end;
+  padding: 1rem var(--pad) calc(var(--space) * 0.75);
+}
+
+.fullscreen-text {
+  display: grid;
+  gap: 2rem;
+  align-content: end;
+  padding-bottom: 2.25rem;
+}
+
+.fullscreen .statement {
+  font-size: clamp(2.25rem, 4.4vw, 4.75rem);
+  max-width: 15ch;
+}
+
+.fullscreen-figure {
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+}
+
+.fullscreen-figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - var(--head) - 4rem);
+}
+
+/* Large-format plates */
+.plates {
+  display: grid;
+  gap: var(--space);
+}
+
+.plate {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.plate:nth-child(4n + 2) {
+  justify-items: start;
+}
+
+.plate:nth-child(4n) {
+  justify-items: end;
+}
+
+.plate img,
+.card .plate-open img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+
+.plate img {
+  max-height: calc(100svh - var(--head) - 5rem);
+}
+
+.card {
+  margin: 0;
+}
+
+.card .plate-open img {
+  width: 100%;
+}
+
+.plate-open {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  max-width: 100%;
+}
+
+.caption {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.caption-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+}
+
+/* Full-screen viewer */
+.viewer {
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0f0e0d;
+  color: var(--paper);
+}
+
+.viewer[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.viewer::backdrop {
+  background: #0f0e0d;
+}
+
+.viewer-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 2rem var(--pad) 0;
+  cursor: zoom-out;
+}
+
+.viewer-stage img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.viewer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.25rem var(--pad);
+}
+
+.viewer-bar .label {
+  color: #a8a398;
+}
+
+.viewer-title {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.viewer-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.viewer-nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Commissions */
+.commissions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.commission {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) 1.4fr 1.6fr;
+  column-gap: var(--gap);
+  row-gap: 0.5rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.commission-title {
+  font-size: clamp(1.375rem, 2.4vw, 2rem);
+}
+
+.commission-body {
+  display: grid;
+  gap: 0.5rem;
+  max-width: var(--measure);
 }
 
 /* Footer */
@@ -373,6 +582,39 @@ p {
 
   .grid > :nth-child(even) {
     margin-top: 0;
+  }
+
+  .fullscreen {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-top: 0;
+  }
+
+  .fullscreen-figure {
+    order: -1;
+    justify-items: start;
+  }
+
+  .fullscreen-figure img,
+  .plate img {
+    max-height: 82svh;
+  }
+
+  .fullscreen-text {
+    padding-bottom: 0;
+  }
+
+  .plate,
+  .plate:nth-child(n) {
+    justify-items: start;
+  }
+
+  .commission {
+    grid-template-columns: 1fr;
+  }
+
+  .viewer-bar {
+    flex-wrap: wrap;
   }
 
   .section-head,

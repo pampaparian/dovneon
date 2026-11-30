@@ -7,6 +7,8 @@ export const site = {
   url: "https://dovneon.aurabernstein.com",
   // While false, draft works are shown and search engines are asked not to index the site.
   launched: false,
+  // Work shown full screen at the top of the home page.
+  hero: "opero",
   title: "DOVNEON — Creative Direction, Art Direction and 3D",
   description:
     "Creative Direction, Art Direction and 3D/CGI for commercial brand worlds, shaped by neoclassical spatial thinking.",

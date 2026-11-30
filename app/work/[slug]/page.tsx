@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Credits } from "@/components/Credits";
-import { Frame } from "@/components/Frame";
+import { Hero } from "@/components/Hero";
+import { Viewer } from "@/components/Viewer";
 import { collections } from "@/content/works";
-import { findWork, nextWork, visibleWorks } from "@/lib";
+import { findWork, nextWork, shownWorks } from "@/lib";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return visibleWorks().map((w) => ({ slug: w.slug }));
+  return shownWorks().map((w) => ({ slug: w.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -23,27 +24,23 @@ export default async function WorkPage({ params }: Props) {
   const { slug } = await params;
   const work = findWork(slug);
   if (!work) notFound();
-  const [hero, ...rest] = work.cover ? [work.cover, ...work.renders] : work.renders;
+  const all = work.cover ? [work.cover, ...work.renders] : work.renders;
   const next = nextWork(slug);
   return (
     <article className="work">
-      <header className="work-head">
-        <p className="label">{collections[work.collection].title}</p>
-        <h1 className="statement">{work.title}</h1>
-      </header>
+      <Hero work={work} label={collections[work.collection].title} title={work.title}>
+        <div className="work-body">
+          <Credits work={work} />
+          {work.summary ? <p className="work-summary">{work.summary}</p> : null}
+        </div>
+      </Hero>
 
-      <Frame render={hero} ratio="16 / 9" sizes="100vw" priority label="Render pending" />
-
-      <div className="work-body">
-        <Credits work={work} />
-        {work.summary ? <p className="work-summary">{work.summary}</p> : null}
-      </div>
-
-      {rest.length ? (
-        <div className="gallery">
-          {rest.map((r) => (
-            <Frame key={r.src} render={r} sizes="(max-width: 800px) 100vw, 80vw" />
-          ))}
+      {all.length > 1 ? (
+        <div className="work-gallery">
+          <Viewer
+            plates={all.slice(1).map((r, i) => ({ render: r, title: `${work.title} ${String(i + 2).padStart(2, "0")}` }))}
+            layout="plates"
+          />
         </div>
       ) : null}
 
