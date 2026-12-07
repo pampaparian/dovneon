@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CommissionList } from "@/components/CommissionList";
 import { Disciplines } from "@/components/Disciplines";
 import { Hero } from "@/components/Hero";
@@ -15,9 +14,20 @@ const plate = (w: Work): Plate => ({
   href: `/work/${w.slug}`,
 });
 
+const renders = (w: Work): Plate[] =>
+  (w.cover ? [w.cover, ...w.renders] : w.renders).map((r) => ({
+    render: r,
+    title: w.title,
+    meta: w.year,
+    href: `/work/${w.slug}`,
+  }));
+
+// One work per screen. Real spaces and commissions come first, then new work.
 export default function Home() {
   const fresh = worksIn("new");
   const hero = findWork(site.hero) ?? fresh[0];
+  const spaces = worksIn("spatial");
+  const cases = worksIn("commissions");
   const culture = worksIn("culture");
   const listed = commissions();
   return (
@@ -31,26 +41,27 @@ export default function Home() {
         </section>
       )}
 
+      {spaces.length ? (
+        <Section label="Spaces" title={collections.spatial.title} text={collections.spatial.text} id="spaces">
+          <Viewer plates={spaces.map(plate)} layout="screens" />
+        </Section>
+      ) : null}
+
+      {cases.map((w) => (
+        <Section key={w.slug} label={w.year ?? "Commission"} title={w.title} text={w.summary} id={w.slug}>
+          <Viewer plates={renders(w)} layout={w.layout ?? "screens"} />
+        </Section>
+      ))}
+
       {fresh.length ? (
         <Section label="2026" title={collections.new.title} text={collections.new.text} id="new">
-          <Viewer plates={fresh.map(plate)} layout="plates" priority={1} />
+          <Viewer plates={fresh.map(plate)} layout="screens" />
         </Section>
       ) : null}
 
       {culture.map((w) => (
-        <Section
-          key={w.slug}
-          label={collections.culture.title}
-          title={w.title}
-          text={[w.year, w.roles.join(", ")].filter(Boolean).join(" · ")}
-        >
-          <Viewer
-            plates={w.renders.map((r, i) => ({ render: r, title: `${w.title} ${String(i + 1).padStart(2, "0")}` }))}
-            layout="grid"
-          />
-          <p className="more">
-            <Link href={`/work/${w.slug}`}>{w.title}</Link>
-          </p>
+        <Section key={w.slug} label={w.year ?? collections.culture.title} title={w.title} text={w.summary} id={w.slug}>
+          <Viewer plates={renders(w)} layout={w.layout ?? "screens"} />
         </Section>
       ))}
 
@@ -62,9 +73,6 @@ export default function Home() {
 
       <Section label="Practice" title="Disciplines">
         <Disciplines />
-        <p className="more">
-          <Link href="/profile">Profile</Link>
-        </p>
       </Section>
     </>
   );

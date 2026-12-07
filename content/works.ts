@@ -32,6 +32,8 @@ export type Work = {
   draft: boolean;
   // Kept out of the site entirely until David approves it.
   withheld?: string;
+  // "spread" shows renders two to a screen, like facing pages.
+  layout?: "screens" | "spread";
 };
 
 export const collections: Record<Collection, { title: string; text: string }> = {
@@ -48,8 +50,8 @@ export const collections: Record<Collection, { title: string; text: string }> = 
     text: "Brand worlds and campaigns for international houses, institutions and publishers.",
   },
   spatial: {
-    title: "Spatial studies",
-    text: "Neoclassical spaces, studies of proportion, light and material.",
+    title: "Spaces and retail",
+    text: "Storefronts, galleries and built space, held to the proportion, light and material of architecture.",
   },
 };
 
@@ -58,6 +60,24 @@ const fresh = (file: string, width: number, height: number, alt: string): Render
   alt,
   width,
   height,
+});
+
+const render = (folder: string, file: string, width: number, height: number, alt: string): Render => ({
+  src: `/works/${folder}/${file}`,
+  alt,
+  width,
+  height,
+});
+
+// Spatial and retail studies. No client is named until David confirms one.
+const space = (slug: string, title: string, image: Render): Work => ({
+  slug,
+  title,
+  roles: [],
+  collection: "spatial",
+  renders: [image],
+  credits: [],
+  draft: true,
 });
 
 const newWork = (slug: string, title: string, render: Render): Work => ({
@@ -72,6 +92,26 @@ const newWork = (slug: string, title: string, render: Render): Work => ({
 });
 
 export const works: Work[] = [
+  space(
+    "storefront",
+    "Storefront",
+    render("spaces", "storefront.jpg", 2927, 1588, "A Parisian stone storefront with white spheres massed in its windows."),
+  ),
+  space(
+    "nomenklatur",
+    "Nomenklatur",
+    render("spaces", "nomenklatur.jpg", 2273, 1440, "A dark sphere behind a lit shop window under a blue Nomenklatur sign, at night."),
+  ),
+  space(
+    "machina-museo",
+    "Machina Museo",
+    render("spaces", "machina-museo.jpg", 1440, 2560, "A glowing pink doorway set into a dark stone wall."),
+  ),
+  space(
+    "gallery",
+    "Gallery",
+    render("spaces", "gallery.jpg", 1000, 1450, "Coloured glass spheres massed in a pale room with tall windows."),
+  ),
   {
     ...newWork("sima", "Sima", fresh("sima.jpg", 1000, 1500, "An empty indoor swimming pool with dark blue water below an ochre wall.")),
     withheld: "Simhallen is not finished",
@@ -150,31 +190,74 @@ export const works: Work[] = [
     ],
     credits: [],
     draft: true,
+    layout: "spread",
+  },
+  {
+    slug: "usps",
+    title: "USPS, New Routes",
+    client: "United States Postal Service",
+    year: "2021",
+    roles: ["Visual Concept", "Art Direction", "3D / CGI"],
+    collection: "commissions",
+    summary:
+      "The visual concept for the nationwide New Routes campaign, developed with McCann New York, and all 33 print, digital and social deliverables, produced in about five weeks.",
+    renders: [
+      render("usps", "cityscape.jpg", 1920, 1080, "A suburban town at dusk, with a glowing pink and blue route line running along its main road."),
+      render("usps", "doorstep.jpg", 1920, 1080, "A glowing pink and blue line running across a doorstep and into a hallway."),
+      render("usps", "fleet.jpg", 1920, 1080, "A road through a redwood forest, traced by a glowing pink and blue route line."),
+      render("usps", "rural.jpg", 1920, 1080, "Farmland at sunrise, crossed by a glowing pink route line."),
+    ],
+    credits: [
+      { role: "Agency", name: "McCann New York" },
+      { role: "Studio", name: "Idaspe AB" },
+    ],
+    draft: true,
   },
   {
     slug: "valentino",
     title: "Valentino",
-    client: "Maison Valentino",
-    year: "2021",
-    roles: ["Creative Direction", "3D / CGI"],
+    client: "Valentino",
+    year: "2022",
+    roles: ["Visual Direction", "3D / CGI"],
     collection: "commissions",
-    summary:
-      "Atmospheric campaign environments and spatial narratives exploring materiality, light and high-fashion surrealism.",
-    renders: [],
+    summary: "Artwork for Valentino with Zendaya, Milan.",
+    renders: [
+      render("valentino", "rendez-vous-night.jpg", 1000, 1200, "A Rendez-Vous light sign glowing pink on a pole against a dusk sky."),
+      render("valentino", "rendez-vous-glow.jpg", 1000, 1200, "The Rendez-Vous sign lit from within by a soft pink haze, at dusk."),
+      render("valentino", "rendez-vous-day.jpg", 1080, 1920, "A Rendez-Vous billboard on a tall pole against a cloudy blue sky."),
+    ],
     credits: [{ role: "Studio", name: "Idaspe AB" }],
     draft: true,
   },
   {
-    slug: "usps",
-    title: "USPS",
-    client: "United States Postal Service",
+    slug: "shang-xia",
+    title: "Shang Xia",
+    client: "Shang Xia",
     year: "2022",
-    roles: ["Creative Direction", "Visual Direction", "3D / CGI"],
+    roles: ["3D Direction", "Motion"],
     collection: "commissions",
-    summary:
-      "Monumental surreal landscapes translating institutional heritage into print and digital campaign surfaces.",
-    renders: [],
-    credits: [{ role: "Studio", name: "Idaspe AB" }],
+    summary: "3D animations for Shang Xia and Yang Li at Paris Fashion Week, spring/summer 2023.",
+    renders: [
+      render("shang-xia", "paris.jpg", 1200, 1500, "A glass light box holding a mountain image, suspended before the Eiffel Tower."),
+    ],
+    credits: [],
+    draft: true,
+  },
+  {
+    slug: "cosmopolitan",
+    title: "Cosmopolitan",
+    client: "Cosmopolitan (Hearst)",
+    year: "2020",
+    roles: ["3D Concept", "Typography"],
+    collection: "commissions",
+    summary: "Commissioned artworks for the COVID-19 recovery feature, May 2020.",
+    renders: [
+      render("cosmopolitan", "spread.jpg", 4650, 3262, "A two-page spread: a pink cloud above a violet sea, with the neon line How to put your life back together."),
+      render("cosmopolitan", "missed-me.jpg", 2325, 3262, "Neon type reading I've missed me, reflected on a violet sea."),
+      render("cosmopolitan", "everything.jpg", 2325, 3262, "Neon type reading Everything will be OK, over a pink sea at dusk."),
+      render("cosmopolitan", "trial.jpg", 2325, 3262, "A pink cloud inside a thin neon square, above a violet sea."),
+    ],
+    credits: [],
     draft: true,
   },
   {

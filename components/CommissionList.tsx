@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Work } from "@/content/works";
 import { coverOf } from "@/lib";
 
-// Commissions as a list, so a work whose renders have not arrived shows no empty frame.
+// Commissions as one quiet credits block. Summaries live with the images.
 export function CommissionList({ works }: { works: Work[] }) {
   return (
     <ol className="commissions">
@@ -19,7 +19,6 @@ export function CommissionList({ works }: { works: Work[] }) {
             <div className="commission-body">
               {w.roles.length ? <p>{w.roles.join(", ")}</p> : null}
               {studio ? <p className="meta">Through {studio.name}</p> : null}
-              {w.summary ? <p className="meta">{w.summary}</p> : null}
             </div>
           </li>
         );
