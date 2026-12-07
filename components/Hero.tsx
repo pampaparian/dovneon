@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Work } from "@/content/works";
 import { coverOf } from "@/lib";
+import { Still } from "./Still";
 
 type Props = {
   work: Work;
@@ -24,15 +24,7 @@ export function Hero({ work, label, title, children, link }: Props) {
         {children}
       </div>
       <figure className="fullscreen-figure">
-        <Image
-          src={render.src}
-          alt={render.alt}
-          width={render.width}
-          height={render.height}
-          sizes="(max-width: 800px) 100vw, 60vw"
-          priority
-          quality={92}
-        />
+        <Still render={render} sizes="(max-width: 800px) 100vw, 60vw" priority quality={92} />
         <figcaption className="meta">{link ? <Link href={`/work/${work.slug}`}>{meta}</Link> : meta}</figcaption>
       </figure>
     </section>

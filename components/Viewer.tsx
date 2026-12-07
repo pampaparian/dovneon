@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Render } from "@/content/works";
+import { Still } from "./Still";
 
 export type Plate = {
   render: Render;
@@ -12,10 +12,19 @@ export type Plate = {
   href?: string;
 };
 
+export type Layout = "plates" | "grid" | "screens" | "spread";
+
 type Props = {
   plates: Plate[];
-  layout: "plates" | "grid";
+  layout: Layout;
   priority?: number;
+};
+
+const shape: Record<Layout, { list: string; item: string; sizes: string }> = {
+  plates: { list: "plates", item: "plate", sizes: "(max-width: 800px) 100vw, 70vw" },
+  grid: { list: "grid", item: "card", sizes: "(max-width: 800px) 100vw, 50vw" },
+  screens: { list: "screens", item: "screen", sizes: "100vw" },
+  spread: { list: "spread", item: "spread-page", sizes: "(max-width: 800px) 100vw, 50vw" },
 };
 
 export function Viewer({ plates, layout, priority = 0 }: Props) {
@@ -53,19 +62,11 @@ export function Viewer({ plates, layout, priority = 0 }: Props) {
 
   return (
     <>
-      <div className={layout === "plates" ? "plates" : "grid"}>
+      <div className={shape[layout].list}>
         {plates.map((p, i) => (
-          <figure key={p.render.src} className={layout === "plates" ? "plate" : "card"}>
+          <figure key={p.render.src} className={shape[layout].item}>
             <button type="button" className="plate-open" onClick={() => show(i)} aria-label={`View ${p.title} full screen`}>
-              <Image
-                src={p.render.src}
-                alt={p.render.alt}
-                width={p.render.width}
-                height={p.render.height}
-                sizes={layout === "plates" ? "(max-width: 800px) 100vw, 70vw" : "(max-width: 800px) 100vw, 50vw"}
-                priority={i < priority}
-                quality={90}
-              />
+              <Still render={p.render} sizes={shape[layout].sizes} priority={i < priority} quality={90} />
             </button>
             <figcaption className="caption">
               <span className="numeral">{num(i)}</span>
@@ -86,15 +87,7 @@ export function Viewer({ plates, layout, priority = 0 }: Props) {
         {current ? (
           <>
             <div className="viewer-stage" onClick={() => dialog.current?.close()}>
-              <Image
-                key={current.render.src}
-                src={current.render.src}
-                alt={current.render.alt}
-                width={current.render.width}
-                height={current.render.height}
-                sizes="100vw"
-                quality={95}
-              />
+              <Still key={current.render.src} render={current.render} sizes="100vw" quality={95} />
             </div>
             <div className="viewer-bar">
               <span className="label">

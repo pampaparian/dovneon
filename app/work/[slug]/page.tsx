@@ -39,7 +39,7 @@ export default async function WorkPage({ params }: Props) {
         <div className="work-gallery">
           <Viewer
             plates={all.slice(1).map((r, i) => ({ render: r, title: `${work.title} ${String(i + 2).padStart(2, "0")}` }))}
-            layout="plates"
+            layout={work.layout ?? "screens"}
           />
         </div>
       ) : null}
