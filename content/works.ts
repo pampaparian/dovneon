@@ -10,6 +10,8 @@ export type Render = {
   alt: string;
   width: number;
   height: number;
+  // A looping, silent film; src is its poster still.
+  video?: string;
 };
 
 export type Credit = {
@@ -69,7 +71,7 @@ const render = (folder: string, file: string, width: number, height: number, alt
   height,
 });
 
-// Spatial and retail studies. No client is named until David confirms one.
+// Spatial and retail studies, made by David. No client is named.
 const space = (slug: string, title: string, image: Render): Work => ({
   slug,
   title,
@@ -93,11 +95,6 @@ const newWork = (slug: string, title: string, render: Render): Work => ({
 
 export const works: Work[] = [
   space(
-    "storefront",
-    "Storefront",
-    render("spaces", "storefront.jpg", 2927, 1588, "A Parisian stone storefront with white spheres massed in its windows."),
-  ),
-  space(
     "nomenklatur",
     "Nomenklatur",
     render("spaces", "nomenklatur.jpg", 2273, 1440, "A dark sphere behind a lit shop window under a blue Nomenklatur sign, at night."),
@@ -112,6 +109,10 @@ export const works: Work[] = [
     "Gallery",
     render("spaces", "gallery.jpg", 1000, 1450, "Coloured glass spheres massed in a pale room with tall windows."),
   ),
+  space("squalo", "Squalo, retail study", {
+    ...render("spaces", "squalo.jpg", 1280, 720, "A pale pink sneaker with ribbed, fin-like sides on a plinth before a pink patterned wall."),
+    video: "/works/spaces/squalo.mp4",
+  }),
   {
     ...newWork("sima", "Sima", fresh("sima.jpg", 1000, 1500, "An empty indoor swimming pool with dark blue water below an ochre wall.")),
     withheld: "Simhallen is not finished",
@@ -191,6 +192,21 @@ export const works: Work[] = [
     credits: [],
     draft: true,
     layout: "spread",
+  },
+  {
+    slug: "maje",
+    title: "Maje, Rue Montmartre",
+    client: "Maje",
+    year: "2022",
+    roles: ["3D / CGI", "Motion"],
+    collection: "commissions",
+    summary: "Still and animated 3D work recreating the Maje shop window at 19 rue Montmartre, Paris, for Maje's social channels.",
+    renders: [
+      render("maje", "storefront.jpg", 2927, 1588, "The Maje stone storefront in Paris with white spheres massed in its windows."),
+      render("maje", "window.jpg", 1080, 1920, "The Maje shop window filled with purple and gold discs."),
+    ],
+    credits: [{ role: "Studio", name: "Idaspe AB" }],
+    draft: true,
   },
   {
     slug: "usps",

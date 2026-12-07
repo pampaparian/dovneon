@@ -22,7 +22,7 @@ const renders = (w: Work): Plate[] =>
     href: `/work/${w.slug}`,
   }));
 
-// One work per screen. Real spaces and commissions come first, then new work.
+// One work per screen. Commissions come first, then spatial and retail studies, then new work.
 export default function Home() {
   const fresh = worksIn("new");
   const hero = findWork(site.hero) ?? fresh[0];
@@ -41,17 +41,17 @@ export default function Home() {
         </section>
       )}
 
-      {spaces.length ? (
-        <Section label="Spaces" title={collections.spatial.title} text={collections.spatial.text} id="spaces">
-          <Viewer plates={spaces.map(plate)} layout="screens" />
-        </Section>
-      ) : null}
-
       {cases.map((w) => (
         <Section key={w.slug} label={w.year ?? "Commission"} title={w.title} text={w.summary} id={w.slug}>
           <Viewer plates={renders(w)} layout={w.layout ?? "screens"} />
         </Section>
       ))}
+
+      {spaces.length ? (
+        <Section label="Spaces" title={collections.spatial.title} text={collections.spatial.text} id="spaces">
+          <Viewer plates={spaces.map(plate)} layout="screens" />
+        </Section>
+      ) : null}
 
       {fresh.length ? (
         <Section label="2026" title={collections.new.title} text={collections.new.text} id="new">

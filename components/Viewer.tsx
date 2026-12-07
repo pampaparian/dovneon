@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Render } from "@/content/works";
+import { Still } from "./Still";
 
 export type Plate = {
   render: Render;
@@ -66,15 +66,7 @@ export function Viewer({ plates, layout, priority = 0 }: Props) {
         {plates.map((p, i) => (
           <figure key={p.render.src} className={shape[layout].item}>
             <button type="button" className="plate-open" onClick={() => show(i)} aria-label={`View ${p.title} full screen`}>
-              <Image
-                src={p.render.src}
-                alt={p.render.alt}
-                width={p.render.width}
-                height={p.render.height}
-                sizes={shape[layout].sizes}
-                priority={i < priority}
-                quality={90}
-              />
+              <Still render={p.render} sizes={shape[layout].sizes} priority={i < priority} quality={90} />
             </button>
             <figcaption className="caption">
               <span className="numeral">{num(i)}</span>
@@ -95,15 +87,7 @@ export function Viewer({ plates, layout, priority = 0 }: Props) {
         {current ? (
           <>
             <div className="viewer-stage" onClick={() => dialog.current?.close()}>
-              <Image
-                key={current.render.src}
-                src={current.render.src}
-                alt={current.render.alt}
-                width={current.render.width}
-                height={current.render.height}
-                sizes="100vw"
-                quality={95}
-              />
+              <Still key={current.render.src} render={current.render} sizes="100vw" quality={95} />
             </div>
             <div className="viewer-bar">
               <span className="label">
